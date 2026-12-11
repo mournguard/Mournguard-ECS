@@ -1,11 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://du3ddga6u228s"]
+[gd_scene format=3 uid="uid://du3ddga6u228s"]
 
 [ext_resource type="Script" uid="uid://cmb0mgdt4jnqy" path="res://addons/Mournguard-ECS/Components/Body/Body.gd" id="1_uq48i"]
+[ext_resource type="Script" uid="uid://cy6k8spc8hnn0" path="res://addons/Mournguard-ECS/Components/Body/BodyTransformAdjuster.gd" id="2_0hha5"]
 
-[node name="Body3dStatic" type="Node"]
+[node name="Body3dStatic" type="Node3D" unique_id=447129320]
 script = ExtResource("1_uq48i")
 
-[node name="Body" type="StaticBody3D" parent="."]
+[node name="Body" type="StaticBody3D" parent="." unique_id=947450892]
 unique_name_in_owner = true
+input_ray_pickable = false
+script = ExtResource("2_0hha5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=785215869]

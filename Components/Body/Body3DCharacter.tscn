@@ -1,22 +1,24 @@
-[gd_scene load_steps=3 format=3 uid="uid://1u5uv8ynx7i4"]
+[gd_scene format=3 uid="uid://1u5uv8ynx7i4"]
 
-[ext_resource type="Script" uid="uid://b3scebcg4o7uy" path="res://addons/Mournguard-ECS/Components/Body/Body3DCharacter.gd" id="1_qmvgq"]
+[ext_resource type="Script" uid="uid://cmb0mgdt4jnqy" path="res://addons/Mournguard-ECS/Components/Body/Body.gd" id="1_mnvir"]
+[ext_resource type="Script" uid="uid://cy6k8spc8hnn0" path="res://addons/Mournguard-ECS/Components/Body/BodyTransformAdjuster.gd" id="2_2gqxf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qmvgq"]
 
-[node name="Body3dCharacter" type="Node"]
-script = ExtResource("1_qmvgq")
+[node name="Body3dCharacter" type="Node3D" unique_id=2085335840]
+script = ExtResource("1_mnvir")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+[node name="Body" type="CharacterBody3D" parent="." unique_id=2027300156]
 unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 7
+script = ExtResource("2_2gqxf")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1976734942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_qmvgq")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="CharacterBody3D"]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Body" unique_id=2024021303]
 unique_name_in_owner = true
 path_desired_distance = 2.0
 path_height_offset = 0.5
